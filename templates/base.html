@@ -1,0 +1,17 @@
+<!doctype html>
+<title>{% block title %}{% endblock %} - {{ config.NOMBRE_NEGOCIO }}</title>
+<nav>
+  <h1>{{ config.NOMBRE_NEGOCIO }}</h1>
+  {% if g.usuario %}
+    <span>{{ g.usuario.username }}</span>
+    <form action="{{ url_for('auth.logout') }}" method="post">
+      <button>Salir</button>
+    </form>
+  {% endif %}
+</nav>
+<main>
+  {% for mensaje in get_flashed_messages() %}
+    <div>{{ mensaje }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
