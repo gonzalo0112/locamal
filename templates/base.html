@@ -7,6 +7,7 @@
     <form action="{{ url_for('auth.logout') }}" method="post">
       <button>Salir</button>
     </form>
+    <a href="{{ url_for('clientes.listar') }}">Clientes</a>
   {% endif %}
 </nav>
 <main>

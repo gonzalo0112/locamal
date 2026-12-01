@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Clientes{% endblock %}
+{% block content %}
+<h2>Clientes</h2>
+<a href="{{ url_for('clientes.crear') }}">+ Nuevo cliente</a>
+
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Buscar por nombre">
+  <label>
+    <input type="checkbox" name="inactivos" value="1" {% if ver_inactivos %}checked{% endif %}>
+    Ver inactivos
+  </label>
+  <button>Buscar</button>
+</form>
+
+<table>
+  <tr><th>Nombre</th><th>Teléfono</th><th>Email</th><th></th></tr>
+  {% for c in clientes %}
+  <tr>
+    <td><a href="{{ url_for('clientes.detalle', cliente_id=c.id) }}">{{ c.nombre }}</a></td>
+    <td>{{ c.telefono or '' }}</td>
+    <td>{{ c.email or '' }}</td>
+    <td>
+      <a href="{{ url_for('clientes.editar', cliente_id=c.id) }}">Editar</a>
+      {% if c.activo %}
+      <form method="post" action="{{ url_for('clientes.desactivar', cliente_id=c.id) }}"
+            onsubmit="return confirm('¿Desactivar este cliente?')" style="display:inline">
+        <button>Desactivar</button>
+      </form>
+      {% else %}
+      <form method="post" action="{{ url_for('clientes.reactivar', cliente_id=c.id) }}"
+            style="display:inline">
+        <button>Reactivar</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No hay clientes.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

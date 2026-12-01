@@ -2,6 +2,8 @@ import os
 from flask import Flask
 import db
 import auth
+import clientes
+
 
 app = Flask(__name__, instance_relative_config=True)
 os.makedirs(app.instance_path, exist_ok=True)
@@ -12,7 +14,7 @@ app.config.from_pyfile("config.py")
 db.init_app(app)
 app.register_blueprint(auth.bp)
 app.cli.add_command(auth.crear_admin_command)
-
+app.register_blueprint(clientes.bp)
 
 @app.route("/")
 @auth.login_required
