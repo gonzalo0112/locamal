@@ -1,0 +1,55 @@
+20.{% extends "base.html" %}
+{% block title %}Subtipos de {{ tipo.nombre }}{% endblock %}
+{% block content %}
+<h2>Subtipos de {{ tipo.nombre }}</h2>
+
+<p>
+  <a href="{{ url_for('tipos_prenda.listar') }}">Tipos de prenda</a> ›
+  <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id) }}">{{ tipo.nombre }}</a>
+  {% for a in camino %}
+    › <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id, padre=a.id) }}">{{ a.nombre }}</a>
+  {% endfor %}
+</p>
+
+<a href="{{ url_for('subtipos_prenda.crear', tipoprenda_id=tipo.id, padre=padre.id if padre else None) }}">+ Nuevo subtipo</a>
+
+<form method="get">
+  {% if padre %}<input type="hidden" name="padre" value="{{ padre.id }}">{% endif %}
+  <label>
+    <input type="checkbox" name="inactivos" value="1" {% if ver_inactivos %}checked{% endif %}>
+    Ver inactivos
+  </label>
+  <button>Filtrar</button>
+</form>
+
+<table>
+  <tr><th>Nombre</th><th>Subniveles</th><th></th></tr>
+  {% for s in subtipos %}
+  <tr>
+    <td>{{ s.nombre }}{% if not s.activo %} (inactivo){% endif %}</td>
+    <td><a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id, padre=s.id) }}">
+      Ver hijos ({{ s.n_hijos }})</a></td>
+    <td>
+      <a href="{{ url_for('subtipos_prenda.editar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}">Editar</a>
+      {% if s.activo %}
+      <form method="post"
+            action="{{ url_for('subtipos_prenda.desactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}"
+            onsubmit="return confirm('¿Desactivar este subtipo?')" style="display:inline">
+        <button>Desactivar</button>
+      </form>
+      {% else %}
+      <form method="post"
+            action="{{ url_for('subtipos_prenda.reactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}"
+            style="display:inline">
+        <button>Reactivar</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No hay subtipos en este nivel.</td></tr>
+  {% endfor %}
+</table>
+
+<a href="{{ url_for('tipos_prenda.listar') }}">Volver a tipos de prenda</a>
+{% endblock %}

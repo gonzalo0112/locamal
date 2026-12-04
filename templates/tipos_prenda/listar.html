@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Tipos de prenda{% endblock %}
+{% block content %}
+<h2>Tipos de prenda</h2>
+<a href="{{ url_for('tipos_prenda.crear') }}">+ Nuevo tipo de prenda</a>
+
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Buscar por nombre">
+  <label>
+    <input type="checkbox" name="inactivos" value="1" {% if ver_inactivos %}checked{% endif %}>
+    Ver inactivos
+  </label>
+  <button>Buscar</button>
+</form>
+
+<table>
+  <tr><th>Nombre</th><th>Subtipos</th><th></th></tr>
+  {% for t in tipos_prenda %}
+  <tr>
+    <td>{{ t.nombre }}</td>
+    <td>
+      {% for s in subtipos_por_tipo.get(t.id, []) %}
+      <div style="margin-left: {{ s.nivel * 1.5 }}em">
+        ↳ <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id, padre=s.id) }}">{{ s.nombre }}</a>
+        {% if not s.activo %}(inactivo){% endif %}
+      </div>
+      {% else %}
+      <em>Sin subtipos</em>
+      {% endfor %}
+    </td>
+    <td>
+      <a href="{{ url_for('tipos_prenda.editar', tipoprenda_id=t.id) }}">Editar</a>
+      <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id) }}">Administrar subtipos</a>
+      {% if t.activo %}
+      <form method="post" action="{{ url_for('tipos_prenda.desactivar', tipoprenda_id=t.id) }}"
+            onsubmit="return confirm('¿Desactivar este tipo de prenda?')" style="display:inline">
+        <button>Desactivar</button>
+      </form>
+      {% else %}
+      <form method="post" action="{{ url_for('tipos_prenda.reactivar', tipoprenda_id=t.id) }}"
+            style="display:inline">
+        <button>Reactivar</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No hay tipos de prenda.</td></tr>
+  {% endfor %}
+</table>
+  
+{% endblock %}

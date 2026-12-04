@@ -1,5 +1,6 @@
 DROP TABLE IF EXISTS detalle_venta;
 DROP TABLE IF EXISTS ventas;
+DROP TABLE IF EXISTS subtipos_prenda;
 DROP TABLE IF EXISTS tipos_prenda;
 DROP TABLE IF EXISTS clientes;
 DROP TABLE IF EXISTS usuarios;
@@ -20,7 +21,16 @@ CREATE TABLE clientes (
 
 CREATE TABLE tipos_prenda (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre TEXT NOT NULL UNIQUE
+    nombre TEXT NOT NULL UNIQUE,
+    activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
+);
+
+CREATE TABLE subtipos_prenda (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tipo_prenda_id INTEGER NOT NULL REFERENCES tipos_prenda(id),
+    nombre TEXT NOT NULL,
+    activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1)),
+    UNIQUE (tipo_prenda_id, nombre)
 );
 
 CREATE TABLE ventas (
@@ -38,6 +48,6 @@ CREATE TABLE detalle_venta (
     descripcion TEXT,
     cantidad INTEGER NOT NULL CHECK (cantidad > 0),
     precio_unitario INTEGER NOT NULL CHECK (precio_unitario >= 0)
-);
+);  
 
 INSERT INTO tipos_prenda (nombre) VALUES ('Pollera'), ('Top'), ('Cubre bota');
