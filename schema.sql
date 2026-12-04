@@ -45,6 +45,7 @@ CREATE TABLE detalle_venta (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     venta_id INTEGER NOT NULL REFERENCES ventas(id) ON DELETE CASCADE,
     tipo_prenda_id INTEGER NOT NULL REFERENCES tipos_prenda(id),
+    subtipo_prenda_id INTEGER REFERENCES subtipos_prenda(id),
     descripcion TEXT,
     cantidad INTEGER NOT NULL CHECK (cantidad > 0),
     precio_unitario INTEGER NOT NULL CHECK (precio_unitario >= 0)

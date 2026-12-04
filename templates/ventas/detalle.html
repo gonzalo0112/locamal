@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Venta #{{ venta.id }}{% endblock %}
+{% block content %}
+<h2>Venta #{{ venta.id }}</h2>
+<p>Fecha: {{ venta.fecha }}</p>
+<p>Cliente: {{ venta.cliente }}</p>
+<p>Forma de pago: {{ venta.forma_pago }}</p>
+
+<table>
+  <tr><th>Prenda</th><th>Subtipo</th><th>Descripción</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr>
+  {% for l in lineas %}
+  <tr>
+    <td>{{ l.tipo }}</td>
+    <td>{{ l.subtipo or '—' }}</td>
+    <td>{{ l.descripcion or '' }}</td>
+    <td>{{ l.cantidad }}</td>
+    <td>{{ l.precio_unitario }}</td>
+    <td>{{ l.cantidad * l.precio_unitario }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><strong>Total: ${{ venta.total }}</strong></p>
+<a href="{{ url_for('ventas.crear') }}">Nueva venta</a>
+{% endblock %}

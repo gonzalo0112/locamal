@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Nueva venta{% endblock %}
+{% block content %}
+
+{% macro fila(l, tipos) %}
+<tr class="linea">
+  <td>
+    <select name="tipo_id" required>
+      <option value="">—</option>
+      {% for t in tipos %}
+      <option value="{{ t.id }}" {% if l.tipo_id|string == t.id|string %}selected{% endif %}>{{ t.nombre }}</option>
+      {% endfor %}
+    </select>
+  </td>
+  <td>
+    <select name="subtipo_id" data-selected="{{ l.subtipo_id or '' }}">
+      <option value="">(sin subtipo)</option>
+    </select>
+  </td>
+  <td><input name="descripcion" value="{{ l.descripcion or '' }}"></td>
+  <td><input name="cantidad" type="number" min="1" value="{{ l.cantidad or 1 }}" required></td>
+  <td><input name="precio" type="number" min="0" value="{{ l.precio or '' }}" required></td>
+  <td class="subtotal"></td>
+  <td><button type="button" class="quitar">Quitar</button></td>
+</tr>
+{% endmacro %}
+
+<h2>Nueva venta</h2>
+<form method="post">
+  <label>Fecha <input type="date" name="fecha" value="{{ datos.fecha or '' }}" required></label>
+
+  <label>Cliente
+    <select name="cliente_id" required>
+      <option value="">—</option>
+      {% for c in clientes %}
+      <option value="{{ c.id }}" {% if datos.cliente_id|string == c.id|string %}selected{% endif %}>{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Forma de pago
+    <select name="forma_pago" required>
+      <option value="">—</option>
+      {% for f in formas_pago %}
+      <option {% if datos.forma_pago == f %}selected{% endif %}>{{ f }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <table>
+    <thead>
+      <tr><th>Tipo</th><th>Subtipo</th><th>Descripción</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody id="lineas">
+      {% for l in lineas %}{{ fila(l, tipos) }}{% endfor %}
+    </tbody>
+  </table>
+  <button type="button" id="agregar">+ Agregar prenda</button>
+
+  <p><strong>Total: $<span id="total">0</span></strong> (se recalcula al guardar)</p>
+  <button>Guardar venta</button>
+  <a href="{{ url_for('inicio') }}">Cancelar</a>
+</form>
+
+<template id="plantilla">{{ fila({}, tipos) }}</template>
+
+<script>
+const SUBTIPOS = {{ subtipos|tojson }};
+const tbody = document.getElementById("lineas");
+const plantilla = document.getElementById("plantilla");
+
+function llenarSubtipos(fila, elegido) {
+  const tipo = fila.querySelector("[name=tipo_id]").value;
+  const sel = fila.querySelector("[name=subtipo_id]");
+  sel.innerHTML = "";
+  sel.add(new Option("(sin subtipo)", ""));
+  SUBTIPOS.filter(s => String(s.tipo_prenda_id) === tipo)
+          .forEach(s => sel.add(new Option(s.etiqueta, s.id)));
+  sel.value = elegido;
+}
+
+function actualizarTotales() {
+  let total = 0;
+  tbody.querySelectorAll(".linea").forEach(fila => {
+    const cantidad = parseInt(fila.querySelector("[name=cantidad]").value) || 0;
+    const precio = parseInt(fila.querySelector("[name=precio]").value) || 0;
+    fila.querySelector(".subtotal").textContent = cantidad * precio;
+    total += cantidad * precio;
+  });
+  document.getElementById("total").textContent = total;
+}
+
+function inicializar(fila) {
+  llenarSubtipos(fila, fila.querySelector("[name=subtipo_id]").dataset.selected);
+}
+
+tbody.addEventListener("change", e => {
+  if (e.target.name === "tipo_id") llenarSubtipos(e.target.closest(".linea"), "");
+});
+tbody.addEventListener("input", actualizarTotales);
+tbody.addEventListener("click", e => {
+  if (e.target.classList.contains("quitar") && tbody.querySelectorAll(".linea").length > 1) {
+    e.target.closest(".linea").remove();
+    actualizarTotales();
+  }
+});
+document.getElementById("agregar").addEventListener("click", () => {
+  tbody.appendChild(plantilla.content.cloneNode(true));
+  inicializar(tbody.lastElementChild);
+  actualizarTotales();
+});
+
+tbody.querySelectorAll(".linea").forEach(inicializar);
+actualizarTotales();
+</script>
+{% endblock %}
