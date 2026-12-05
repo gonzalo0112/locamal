@@ -159,3 +159,77 @@ def detalle(venta_id):
            WHERE d.venta_id = ? ORDER BY d.id""", (venta_id,)
     ).fetchall()
     return render_template("ventas/detalle.html", venta=venta, lineas=lineas)
+
+
+def leer_filtros(args):
+    filtros = {
+        "desde": args.get("desde", "").strip(),
+        "hasta": args.get("hasta", "").strip(),
+        "cliente_id": args.get("cliente_id", type=int),
+        "forma_pago": args.get("forma_pago", ""),
+        "tipo_id": args.get("tipo_id", type=int),
+    }
+    error = None
+    for campo in ("desde", "hasta"):
+        if filtros[campo]:
+            try:
+                date.fromisoformat(filtros[campo])
+            except ValueError:
+                error = "Una de las fechas no es válida."
+                filtros[campo] = ""
+    if filtros["desde"] and filtros["hasta"] and filtros["desde"] > filtros["hasta"]:
+        error = "La fecha 'desde' no puede ser posterior a 'hasta'."
+        filtros["desde"] = filtros["hasta"] = ""
+    if filtros["forma_pago"] not in FORMAS_PAGO:
+        filtros["forma_pago"] = ""
+    return filtros, error
+
+
+@bp.route("/")
+@login_required
+def listar():
+    filtros, error = leer_filtros(request.args)
+    if error:
+        flash(error)
+
+    where, params = ["1 = 1"], []
+    if filtros["desde"]:
+        where.append("v.fecha >= ?")
+        params.append(filtros["desde"])
+    if filtros["hasta"]:
+        where.append("v.fecha <= ?")
+        params.append(filtros["hasta"])
+    if filtros["cliente_id"]:
+        where.append("v.cliente_id = ?")
+        params.append(filtros["cliente_id"])
+    if filtros["forma_pago"]:
+        where.append("v.forma_pago = ?")
+        params.append(filtros["forma_pago"])
+    if filtros["tipo_id"]:
+        where.append("EXISTS (SELECT 1 FROM detalle_venta d "
+                     "WHERE d.venta_id = v.id AND d.tipo_prenda_id = ?)")
+        params.append(filtros["tipo_id"])
+    condicion = " AND ".join(where)
+
+    db = get_db()
+    ventas = db.execute(
+        f"""SELECT v.id, v.fecha, v.forma_pago, v.total, c.nombre AS cliente,
+                   (SELECT COALESCE(SUM(d.cantidad), 0)
+                    FROM detalle_venta d WHERE d.venta_id = v.id) AS prendas
+            FROM ventas v JOIN clientes c ON c.id = v.cliente_id
+            WHERE {condicion}
+            ORDER BY v.fecha DESC, v.id DESC""",
+        params,
+    ).fetchall()
+    resumen = db.execute(
+        f"SELECT COUNT(*) AS n, COALESCE(SUM(v.total), 0) AS total "
+        f"FROM ventas v WHERE {condicion}",
+        params,
+    ).fetchone()
+
+    return render_template(
+        "ventas/listar.html", ventas=ventas, resumen=resumen, filtros=filtros,
+        clientes=db.execute("SELECT id, nombre FROM clientes ORDER BY nombre").fetchall(),
+        tipos=db.execute("SELECT id, nombre FROM tipos_prenda ORDER BY nombre").fetchall(),
+        formas_pago=FORMAS_PAGO,
+    )

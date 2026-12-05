@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Ventas{% endblock %}
+{% block content %}
+<h2>Historial de ventas</h2>
+<a href="{{ url_for('ventas.crear') }}">+ Nueva venta</a>
+
+<form method="get">
+  <label>Desde <input type="date" name="desde" value="{{ filtros.desde }}"></label>
+  <label>Hasta <input type="date" name="hasta" value="{{ filtros.hasta }}"></label>
+
+  <label>Cliente
+    <select name="cliente_id">
+      <option value="">Todos</option>
+      {% for c in clientes %}
+      <option value="{{ c.id }}" {% if filtros.cliente_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Forma de pago
+    <select name="forma_pago">
+      <option value="">Todas</option>
+      {% for f in formas_pago %}
+      <option {% if filtros.forma_pago == f %}selected{% endif %}>{{ f }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Tipo de prenda
+    <select name="tipo_id">
+      <option value="">Todos</option>
+      {% for t in tipos %}
+      <option value="{{ t.id }}" {% if filtros.tipo_id == t.id %}selected{% endif %}>{{ t.nombre }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <button>Filtrar</button>
+  <a href="{{ url_for('ventas.listar') }}">Limpiar</a>
+</form>
+
+<p><strong>{{ resumen.n }}</strong> venta(s) · Total: <strong>${{ resumen.total }}</strong></p>
+
+<table>
+  <tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Prendas</th><th>Forma de pago</th><th>Total</th></tr>
+  {% for v in ventas %}
+  <tr>
+    <td><a href="{{ url_for('ventas.detalle', venta_id=v.id) }}">{{ v.id }}</a></td>
+    <td>{{ v.fecha }}</td>
+    <td>{{ v.cliente }}</td>
+    <td>{{ v.prendas }}</td>
+    <td>{{ v.forma_pago }}</td>
+    <td>{{ v.total }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No hay ventas con esos filtros.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

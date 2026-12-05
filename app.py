@@ -6,7 +6,7 @@ import clientes
 import tipoprenda
 import subtipoprenda
 import ventas
-
+import reportes
 
 
 app = Flask(__name__, instance_relative_config=True)
@@ -22,7 +22,7 @@ app.register_blueprint(clientes.bp)
 app.register_blueprint(tipoprenda.bp)
 app.register_blueprint(subtipoprenda.bp)
 app.register_blueprint(ventas.bp)
-
+app.register_blueprint(reportes.bp)
 
 @app.route("/")
 @auth.login_required
