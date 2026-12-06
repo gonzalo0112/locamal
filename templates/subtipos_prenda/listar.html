@@ -1,4 +1,4 @@
-20.{% extends "base.html" %}
+{% extends "base.html" %}
 {% block title %}Subtipos de {{ tipo.nombre }}{% endblock %}
 {% block content %}
 <h2>Subtipos de {{ tipo.nombre }}</h2>
@@ -11,17 +11,18 @@
   {% endfor %}
 </p>
 
-<a href="{{ url_for('subtipos_prenda.crear', tipoprenda_id=tipo.id, padre=padre.id if padre else None) }}">+ Nuevo subtipo</a>
+<p><a class="btn" href="{{ url_for('subtipos_prenda.crear', tipoprenda_id=tipo.id, padre=padre.id if padre else None) }}">+ Nuevo subtipo</a></p>
 
 <form method="get">
   {% if padre %}<input type="hidden" name="padre" value="{{ padre.id }}">{% endif %}
-  <label>
+  <label style="flex-direction:row; align-items:center; gap:.4rem">
     <input type="checkbox" name="inactivos" value="1" {% if ver_inactivos %}checked{% endif %}>
     Ver inactivos
   </label>
   <button>Filtrar</button>
 </form>
 
+<div class="tabla-wrap">
 <table>
   <tr><th>Nombre</th><th>Subniveles</th><th></th></tr>
   {% for s in subtipos %}
@@ -30,18 +31,17 @@
     <td><a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id, padre=s.id) }}">
       Ver hijos ({{ s.n_hijos }})</a></td>
     <td>
-      <a href="{{ url_for('subtipos_prenda.editar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}">Editar</a>
+      <a class="btn secondary" href="{{ url_for('subtipos_prenda.editar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}">Editar</a>
       {% if s.activo %}
       <form method="post"
             action="{{ url_for('subtipos_prenda.desactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}"
-            onsubmit="return confirm('¿Desactivar este subtipo?')" style="display:inline">
-        <button>Desactivar</button>
+            onsubmit="return confirm('¿Desactivar este subtipo?')">
+        <button class="danger">Desactivar</button>
       </form>
       {% else %}
       <form method="post"
-            action="{{ url_for('subtipos_prenda.reactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}"
-            style="display:inline">
-        <button>Reactivar</button>
+            action="{{ url_for('subtipos_prenda.reactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}">
+        <button class="secondary">Reactivar</button>
       </form>
       {% endif %}
     </td>
@@ -50,6 +50,7 @@
   <tr><td colspan="3">No hay subtipos en este nivel.</td></tr>
   {% endfor %}
 </table>
+</div>
 
-<a href="{{ url_for('tipos_prenda.listar') }}">Volver a tipos de prenda</a>
+<p><a class="btn secondary" href="{{ url_for('tipos_prenda.listar') }}">Volver a tipos de prenda</a></p>
 {% endblock %}

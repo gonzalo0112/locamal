@@ -2,17 +2,18 @@
 {% block title %}Clientes{% endblock %}
 {% block content %}
 <h2>Clientes</h2>
-<a href="{{ url_for('clientes.crear') }}">+ Nuevo cliente</a>
+<p><a class="btn" href="{{ url_for('clientes.crear') }}">+ Nuevo cliente</a></p>
 
 <form method="get">
-  <input name="q" value="{{ q }}" placeholder="Buscar por nombre">
-  <label>
+  <label>Buscar <input name="q" value="{{ q }}" placeholder="Nombre"></label>
+  <label style="flex-direction:row; align-items:center; gap:.4rem">
     <input type="checkbox" name="inactivos" value="1" {% if ver_inactivos %}checked{% endif %}>
     Ver inactivos
   </label>
   <button>Buscar</button>
 </form>
 
+<div class="tabla-wrap">
 <table>
   <tr><th>Nombre</th><th>Teléfono</th><th>Email</th><th></th></tr>
   {% for c in clientes %}
@@ -21,16 +22,15 @@
     <td>{{ c.telefono or '' }}</td>
     <td>{{ c.email or '' }}</td>
     <td>
-      <a href="{{ url_for('clientes.editar', cliente_id=c.id) }}">Editar</a>
+      <a class="btn secondary" href="{{ url_for('clientes.editar', cliente_id=c.id) }}">Editar</a>
       {% if c.activo %}
       <form method="post" action="{{ url_for('clientes.desactivar', cliente_id=c.id) }}"
-            onsubmit="return confirm('¿Desactivar este cliente?')" style="display:inline">
-        <button>Desactivar</button>
+            onsubmit="return confirm('¿Desactivar este cliente?')">
+        <button class="danger">Desactivar</button>
       </form>
       {% else %}
-      <form method="post" action="{{ url_for('clientes.reactivar', cliente_id=c.id) }}"
-            style="display:inline">
-        <button>Reactivar</button>
+      <form method="post" action="{{ url_for('clientes.reactivar', cliente_id=c.id) }}">
+        <button class="secondary">Reactivar</button>
       </form>
       {% endif %}
     </td>
@@ -39,4 +39,5 @@
   <tr><td colspan="4">No hay clientes.</td></tr>
   {% endfor %}
 </table>
+</div>
 {% endblock %}

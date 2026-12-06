@@ -2,7 +2,7 @@
 {% block title %}Ventas{% endblock %}
 {% block content %}
 <h2>Historial de ventas</h2>
-<a href="{{ url_for('ventas.crear') }}">+ Nueva venta</a>
+<p><a class="btn" href="{{ url_for('ventas.crear') }}">+ Nueva venta</a></p>
 
 <form method="get">
   <label>Desde <input type="date" name="desde" value="{{ filtros.desde }}"></label>
@@ -36,11 +36,12 @@
   </label>
 
   <button>Filtrar</button>
-  <a href="{{ url_for('ventas.listar') }}">Limpiar</a>
+  <a class="btn secondary" href="{{ url_for('ventas.listar') }}">Limpiar</a>
 </form>
 
 <p><strong>{{ resumen.n }}</strong> venta(s) · Total: <strong>${{ resumen.total }}</strong></p>
 
+<div class="tabla-wrap">
 <table>
   <tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Prendas</th><th>Forma de pago</th><th>Total</th></tr>
   {% for v in ventas %}
@@ -56,4 +57,5 @@
   <tr><td colspan="6">No hay ventas con esos filtros.</td></tr>
   {% endfor %}
 </table>
+</div>
 {% endblock %}

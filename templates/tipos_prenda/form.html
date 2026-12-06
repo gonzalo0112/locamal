@@ -2,9 +2,11 @@
 {% block title %}{{ 'Editar' if tipoprenda else 'Nuevo' }} tipo de prenda{% endblock %}
 {% block content %}
 <h2>{{ 'Editar' if tipoprenda else 'Nuevo' }} tipo de prenda</h2>
-<form method="post">
+<form method="post" class="formulario">
   <label>Nombre <input name="nombre" value="{{ datos.nombre or '' }}" required></label>
-  <button>Guardar</button>
-  <a href="{{ url_for('tipos_prenda.listar') }}">Cancelar</a>
+  <div>
+    <button>Guardar</button>
+    <a class="btn secondary" href="{{ url_for('tipos_prenda.listar') }}">Cancelar</a>
+  </div>
 </form>
 {% endblock %}

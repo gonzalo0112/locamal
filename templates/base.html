@@ -1,23 +1,45 @@
 <!doctype html>
-<title>{% block title %}{% endblock %} - {{ config.NOMBRE_NEGOCIO }}</title>
-<nav>
-  <h1>{{ config.NOMBRE_NEGOCIO }}</h1>
-  {% if g.usuario %}
-    <span>{{ g.usuario.username }}</span>
-    <form action="{{ url_for('auth.logout') }}" method="post">
-      <button>Salir</button>
-    </form>
-    <a href="{{ url_for('clientes.listar') }}">Clientes</a>
-    <a href="{{ url_for('tipos_prenda.listar') }}">Tipos de prenda</a>
-    <a href="{{ url_for('ventas.crear') }}">Nueva venta</a>
-    <a href="{{ url_for('ventas.listar') }}">Ventas</a>
-    <a href="{{ url_for('reportes.index') }}">Reportes</a>
-  {% else %}
-  {% endif %}
-</nav>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · {{ config.NOMBRE_NEGOCIO }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+{% macro enlace(endpoint, texto, prefijos) %}
+<a href="{{ url_for(endpoint) }}"
+   class="{{ 'activo' if request.endpoint and request.endpoint.startswith(prefijos) }}">{{ texto }}</a>
+{% endmacro %}
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="marca" href="{{ url_for('inicio') }}">{{ config.NOMBRE_NEGOCIO }}</a>
+    {% if g.usuario %}
+    <nav>
+      {{ enlace('ventas.crear', 'Nueva venta', ('ventas.crear',)) }}
+      {{ enlace('ventas.listar', 'Ventas', ('ventas.listar', 'ventas.detalle')) }}
+      {{ enlace('clientes.listar', 'Clientes', ('clientes.',)) }}
+      {{ enlace('tipos_prenda.listar', 'Prendas', ('tipos_prenda.', 'subtipos_prenda.')) }}
+      {{ enlace('reportes.index', 'Reportes', ('reportes.',)) }}
+    </nav>
+    <div class="usuario">
+      <span>{{ g.usuario.username }}</span>
+      <form action="{{ url_for('auth.logout') }}" method="post" style="display:inline">
+        <button class="secondary">Salir</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
 <main>
   {% for mensaje in get_flashed_messages() %}
-    <div>{{ mensaje }}</div>
+  <div class="aviso">{{ mensaje }}</div>
   {% endfor %}
   {% block content %}{% endblock %}
 </main>
+
+</body>
+</html>

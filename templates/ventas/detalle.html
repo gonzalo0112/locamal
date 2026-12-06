@@ -6,6 +6,7 @@
 <p>Cliente: {{ venta.cliente }}</p>
 <p>Forma de pago: {{ venta.forma_pago }}</p>
 
+<div class="tabla-wrap">
 <table>
   <tr><th>Prenda</th><th>Subtipo</th><th>Descripción</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr>
   {% for l in lineas %}
@@ -19,7 +20,10 @@
   </tr>
   {% endfor %}
 </table>
+</div>
 <p><strong>Total: ${{ venta.total }}</strong></p>
-<a href="{{ url_for('ventas.crear') }}">Nueva venta</a>
-<a href="{{ url_for('ventas.listar') }}">Volver al historial</a>.
+<p>
+  <a class="btn" href="{{ url_for('ventas.crear') }}">Nueva venta</a>
+  <a class="btn secondary" href="{{ url_for('ventas.listar') }}">Volver al historial</a>
+</p>
 {% endblock %}

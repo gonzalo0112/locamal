@@ -5,6 +5,8 @@
 <p>Teléfono: {{ cliente.telefono or '—' }}</p>
 <p>Email: {{ cliente.email or '—' }}</p>
 <p>Estado: {{ 'Activo' if cliente.activo else 'Inactivo' }}</p>
-<a href="{{ url_for('clientes.editar', cliente_id=cliente.id) }}">Editar</a>
-<a href="{{ url_for('clientes.listar') }}">Volver</a>
+<p>
+  <a class="btn" href="{{ url_for('clientes.editar', cliente_id=cliente.id) }}">Editar</a>
+  <a class="btn secondary" href="{{ url_for('clientes.listar') }}">Volver</a>
+</p>
 {% endblock %}

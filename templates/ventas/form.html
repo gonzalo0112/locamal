@@ -21,7 +21,7 @@
   <td><input name="cantidad" type="number" min="1" value="{{ l.cantidad or 1 }}" required></td>
   <td><input name="precio" type="number" min="0" value="{{ l.precio or '' }}" required></td>
   <td class="subtotal"></td>
-  <td><button type="button" class="quitar">Quitar</button></td>
+  <td><button type="button" class="quitar secondary">Quitar</button></td>
 </tr>
 {% endmacro %}
 
@@ -47,6 +47,7 @@
     </select>
   </label>
 
+  <div class="tabla-wrap">
   <table>
     <thead>
       <tr><th>Tipo</th><th>Subtipo</th><th>Descripción</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th><th></th></tr>
@@ -55,11 +56,14 @@
       {% for l in lineas %}{{ fila(l, tipos) }}{% endfor %}
     </tbody>
   </table>
-  <button type="button" id="agregar">+ Agregar prenda</button>
+  </div>
+  <button type="button" id="agregar" class="secondary">+ Agregar prenda</button>
 
   <p><strong>Total: $<span id="total">0</span></strong> (se recalcula al guardar)</p>
-  <button>Guardar venta</button>
-  <a href="{{ url_for('inicio') }}">Cancelar</a>
+  <div>
+    <button>Guardar venta</button>
+    <a class="btn secondary" href="{{ url_for('ventas.listar') }}">Cancelar</a>
+  </div>
 </form>
 
 <template id="plantilla">{{ fila({}, tipos) }}</template>

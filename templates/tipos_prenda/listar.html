@@ -2,17 +2,18 @@
 {% block title %}Tipos de prenda{% endblock %}
 {% block content %}
 <h2>Tipos de prenda</h2>
-<a href="{{ url_for('tipos_prenda.crear') }}">+ Nuevo tipo de prenda</a>
+<p><a class="btn" href="{{ url_for('tipos_prenda.crear') }}">+ Nuevo tipo de prenda</a></p>
 
 <form method="get">
-  <input name="q" value="{{ q }}" placeholder="Buscar por nombre">
-  <label>
+  <label>Buscar <input name="q" value="{{ q }}" placeholder="Nombre"></label>
+  <label style="flex-direction:row; align-items:center; gap:.4rem">
     <input type="checkbox" name="inactivos" value="1" {% if ver_inactivos %}checked{% endif %}>
     Ver inactivos
   </label>
   <button>Buscar</button>
 </form>
 
+<div class="tabla-wrap">
 <table>
   <tr><th>Nombre</th><th>Subtipos</th><th></th></tr>
   {% for t in tipos_prenda %}
@@ -29,17 +30,16 @@
       {% endfor %}
     </td>
     <td>
-      <a href="{{ url_for('tipos_prenda.editar', tipoprenda_id=t.id) }}">Editar</a>
-      <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id) }}">Administrar subtipos</a>
+      <a class="btn secondary" href="{{ url_for('tipos_prenda.editar', tipoprenda_id=t.id) }}">Editar</a>
+      <a class="btn secondary" href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id) }}">Subtipos</a>
       {% if t.activo %}
       <form method="post" action="{{ url_for('tipos_prenda.desactivar', tipoprenda_id=t.id) }}"
-            onsubmit="return confirm('¿Desactivar este tipo de prenda?')" style="display:inline">
-        <button>Desactivar</button>
+            onsubmit="return confirm('¿Desactivar este tipo de prenda?')">
+        <button class="danger">Desactivar</button>
       </form>
       {% else %}
-      <form method="post" action="{{ url_for('tipos_prenda.reactivar', tipoprenda_id=t.id) }}"
-            style="display:inline">
-        <button>Reactivar</button>
+      <form method="post" action="{{ url_for('tipos_prenda.reactivar', tipoprenda_id=t.id) }}">
+        <button class="secondary">Reactivar</button>
       </form>
       {% endif %}
     </td>
@@ -48,5 +48,5 @@
   <tr><td colspan="3">No hay tipos de prenda.</td></tr>
   {% endfor %}
 </table>
-  
+</div>
 {% endblock %}

@@ -3,9 +3,11 @@
 {% block content %}
 <h2>{{ 'Editar' if subtipo else 'Nuevo' }} subtipo</h2>
 <p>Tipo: {{ tipo.nombre }}{% if padre %} › dentro de: {{ padre.nombre }}{% endif %}</p>
-<form method="post">
+<form method="post" class="formulario">
   <label>Nombre <input name="nombre" value="{{ datos.nombre or '' }}" required></label>
-  <button>Guardar</button>
-  <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id, padre=padre_id) }}">Cancelar</a>
+  <div>
+    <button>Guardar</button>
+    <a class="btn secondary" href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id, padre=padre_id) }}">Cancelar</a>
+  </div>
 </form>
 {% endblock %}

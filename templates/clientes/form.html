@@ -2,11 +2,13 @@
 {% block title %}{{ 'Editar' if cliente else 'Nuevo' }} cliente{% endblock %}
 {% block content %}
 <h2>{{ 'Editar' if cliente else 'Nuevo' }} cliente</h2>
-<form method="post">
+<form method="post" class="formulario">
   <label>Nombre <input name="nombre" value="{{ datos.nombre or '' }}" required></label>
   <label>Teléfono <input name="telefono" value="{{ datos.telefono or '' }}"></label>
   <label>Email <input name="email" value="{{ datos.email or '' }}"></label>
-  <button>Guardar</button>
-  <a href="{{ url_for('clientes.listar') }}">Cancelar</a>
+  <div>
+    <button>Guardar</button>
+    <a class="btn secondary" href="{{ url_for('clientes.listar') }}">Cancelar</a>
+  </div>
 </form>
 {% endblock %}

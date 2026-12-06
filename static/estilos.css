@@ -1,0 +1,175 @@
+/* ---------- Variables: la paleta vive acá ---------- */
+:root {
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --text: #2b2326;
+  --muted: #6f6469;
+  --border: #e6dde0;
+  --accent: #b0305f;
+  --accent-hover: #8f2349;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --aviso-bg: #fdf0f4;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1719;
+    --surface: #262022;
+    --text: #f1eaec;
+    --muted: #a99da2;
+    --border: #3b3236;
+    --accent: #e0709a;
+    --accent-hover: #ec8bb0;
+    --on-accent: #1b1719;
+    --danger: #f0786f;
+    --aviso-bg: #33242b;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+h3 { margin: 2rem 0 .75rem; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+/* ---------- Barra superior ---------- */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+
+.topbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: .75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+}
+
+.marca { font-size: 1.3rem; font-weight: 700; text-decoration: none; color: var(--accent); }
+
+.topbar nav { display: flex; flex-wrap: wrap; gap: .25rem; flex: 1; }
+
+.topbar nav a {
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text);
+}
+.topbar nav a:hover { background: var(--bg); }
+.topbar nav a.activo { background: var(--accent); color: var(--on-accent); }
+
+.usuario { display: flex; align-items: center; gap: .6rem; color: var(--muted); }
+
+/* ---------- Avisos (flash) ---------- */
+.aviso {
+  background: var(--aviso-bg);
+  border-left: 4px solid var(--accent);
+  padding: .7rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Botones ---------- */
+button, .btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: .45rem .9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+
+button.secondary, .btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+button.secondary:hover { background: var(--bg); border-color: var(--muted); }
+
+button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+button.danger:hover { background: var(--danger); color: var(--on-accent); }
+
+/* ---------- Formularios ---------- */
+form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; }
+
+label { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; color: var(--muted); }
+
+input, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .45rem .6rem;
+}
+input:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Formulario de una sola columna (alta/edición/login) */
+form.formulario {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 28rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+/* Elementos que ocupan todo el ancho dentro de un form (venta) */
+form > table, form > p { flex: 1 1 100%; margin: 0; }
+
+/* Formulario de login centrado */
+.login { max-width: 24rem; margin: 3rem auto; }
+
+/* ---------- Tablas ---------- */
+.tabla-wrap { overflow-x: auto; margin-top: 1rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td, table tr:hover td { background: var(--bg); }
+
+td input, td select { width: 100%; min-width: 5rem; }
+td input[type=number] { min-width: 4.5rem; }
+
+td form { display: inline; }
+
+/* Fila de acciones: botones chicos */
+td button, td .btn { padding: .25rem .6rem; font-size: .85rem; }
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width: 600px) {
+  h2 { font-size: 1.35rem; }
+  .usuario { width: 100%; justify-content: space-between; }
+}

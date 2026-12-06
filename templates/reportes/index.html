@@ -7,7 +7,7 @@
   <label>Desde <input type="date" name="desde" value="{{ periodo.desde }}"></label>
   <label>Hasta <input type="date" name="hasta" value="{{ periodo.hasta }}"></label>
   <button>Aplicar</button>
-  <a href="{{ url_for('reportes.index') }}">Todo el historial</a>
+  <a class="btn secondary" href="{{ url_for('reportes.index') }}">Todo el historial</a>
   {% for nombre, desde in atajos.items() %}
   · <a href="{{ url_for('reportes.index', desde=desde, hasta=hoy) }}">{{ nombre }}</a>
   {% endfor %}
@@ -17,35 +17,38 @@
 {% if mas_vendidos %}
 <p>Más vendido: <strong>{{ mas_vendidos|join(', ') }}</strong></p>
 {% endif %}
-<table>
-  <tr><th>Tipo</th><th>Cantidad</th><th>Monto</th></tr>
-  {% for f in por_tipo %}
-  <tr>
-    <td>{{ f.tipo }}{% if f.tipo in mas_vendidos %} ★{% endif %}</td>
-    <td>{{ f.cantidad }}</td>
-    <td>${{ f.monto }}</td>
-  </tr>
-  {% else %}
-  <tr><td colspan="3">No hay ventas en este período.</td></tr>
-  {% endfor %}
-  {% if por_tipo %}
-  <tr><th>Total</th><th>{{ total_prendas }}</th><th>${{ total_facturado }}</th></tr>
-  {% endif %}
-</table>
-
+<div class="tabla-wrap">
+  <table>
+    <tr><th>Tipo</th><th>Cantidad</th><th>Monto</th></tr>
+    {% for f in por_tipo %}
+    <tr>
+      <td>{{ f.tipo }}{% if f.tipo in mas_vendidos %} ★{% endif %}</td>
+      <td>{{ f.cantidad }}</td>
+      <td>${{ f.monto }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No hay ventas en este período.</td></tr>
+    {% endfor %}
+    {% if por_tipo %}
+    <tr><th>Total</th><th>{{ total_prendas }}</th><th>${{ total_facturado }}</th></tr>
+    {% endif %}
+  </table>
+</div>
 <h3>Facturación por mes</h3>
-<table>
-  <tr><th>Mes</th><th>Ventas</th><th>Total</th><th>Promedio por venta</th></tr>
-  {% for f in por_mes %}
-  <tr>
-    <td>{{ f.mes }}</td>
-    <td>{{ f.ventas }}</td>
-    <td>${{ f.total }}</td>
-    <td>${{ f.total // f.ventas }}</td>
-  </tr>
-  {% else %}
-  <tr><td colspan="4">No hay ventas en este período.</td></tr>
-  {% endfor %}
-</table>
+<div class="tabla-wrap">
+  <table>
+    <tr><th>Mes</th><th>Ventas</th><th>Total</th><th>Promedio por venta</th></tr>
+    {% for f in por_mes %}
+    <tr>
+      <td>{{ f.mes }}</td>
+      <td>{{ f.ventas }}</td>
+      <td>${{ f.total }}</td>
+      <td>${{ f.total // f.ventas }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No hay ventas en este período.</td></tr>
+    {% endfor %}
+  </table>
+</div>
 <p><small>Si el período empieza o termina a mitad de mes, ese mes muestra solo los días incluidos.</small></p>
 {% endblock %}
