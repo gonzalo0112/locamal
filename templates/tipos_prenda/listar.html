@@ -19,15 +19,17 @@
   {% for t in tipos_prenda %}
   <tr>
     <td>{{ t.nombre }}</td>
-    <td>
-      {% for s in subtipos_por_tipo.get(t.id, []) %}
-      <div style="margin-left: {{ s.nivel * 1.5 }}em">
-        ↳ <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id, padre=s.id) }}">{{ s.nombre }}</a>
-        {% if not s.activo %}(inactivo){% endif %}
-      </div>
-      {% else %}
-      <em>Sin subtipos</em>
-      {% endfor %}
+        <td>
+      <ul class="arbol">
+        {% for s in subtipos_por_tipo.get(t.id, []) %}
+        <li class="{{ 'raiz' if s.nivel == 0 else 'hijo' }}" style="--n: {{ s.nivel }}">
+          <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id, padre=s.id) }}">{{ s.nombre }}</a>
+          {% if not s.activo %}<span class="etiqueta">inactivo</span>{% endif %}
+        </li>
+        {% else %}
+        <li class="vacio">Sin subtipos</li>
+        {% endfor %}
+      </ul>
     </td>
     <td>
       <a class="btn secondary" href="{{ url_for('tipos_prenda.editar', tipoprenda_id=t.id) }}">Editar</a>

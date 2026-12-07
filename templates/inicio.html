@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h2>Hola, {{ g.usuario.username }}</h2>
+<p class="sub">Resumen de {{ nombre_mes }}</p>
+
+<div class="stats">
+  <div class="stat"><span class="stat-num">{{ mes.n }}</span><span>ventas</span></div>
+  <div class="stat"><span class="stat-num">{{ prendas }}</span><span>prendas vendidas</span></div>
+  <div class="stat"><span class="stat-num">${{ mes.total }}</span><span>facturado</span></div>
+</div>
+
+<h3>¿Qué querés hacer?</h3>
+<div class="grid">
+  <a class="tarjeta destacada" href="{{ url_for('ventas.crear') }}">
+    <span class="icono">＋</span>
+    <strong>Nueva venta</strong>
+    <small>Registrar una venta</small>
+  </a>
+  <a class="tarjeta" href="{{ url_for('ventas.listar') }}">
+    <span class="icono">🧾</span>
+    <strong>Ventas</strong>
+    <small>Historial y filtros</small>
+  </a>
+  <a class="tarjeta" href="{{ url_for('clientes.listar') }}">
+    <span class="icono">👥</span>
+    <strong>Clientes</strong>
+    <small>Alta, edición y búsqueda</small>
+  </a>
+  <a class="tarjeta" href="{{ url_for('tipos_prenda.listar') }}">
+    <span class="icono">🧵</span>
+    <strong>Prendas</strong>
+    <small>Tipos y subtipos</small>
+  </a>
+  <a class="tarjeta" href="{{ url_for('reportes.index') }}">
+    <span class="icono">📊</span>
+    <strong>Reportes</strong>
+    <small>Prendas y facturación</small>
+  </a>
+</div>
+
+<h3>Últimas ventas</h3>
+<div class="tabla-wrap">
+<table>
+  <tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Total</th></tr>
+  {% for v in ultimas %}
+  <tr>
+    <td><a href="{{ url_for('ventas.detalle', venta_id=v.id) }}">{{ v.id }}</a></td>
+    <td>{{ v.fecha }}</td>
+    <td>{{ v.cliente }}</td>
+    <td>${{ v.total }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Todavía no registraste ventas.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p><a class="btn secondary" href="{{ url_for('ventas.listar') }}">Ver todas</a></p>
+{% endblock %}

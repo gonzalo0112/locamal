@@ -10,6 +10,8 @@ bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 @bp.route("/login", methods=("GET", "POST"))
 def login():
+    if g.usuario is not None:
+        return redirect(url_for("inicio"))
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]

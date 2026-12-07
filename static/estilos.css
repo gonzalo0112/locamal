@@ -1,32 +1,86 @@
 /* ---------- Variables: la paleta vive acá ---------- */
 :root {
-  --bg: #faf7f5;
+  --bg: #f4f4f3;
   --surface: #ffffff;
-  --text: #2b2326;
-  --muted: #6f6469;
-  --border: #e6dde0;
-  --accent: #b0305f;
-  --accent-hover: #8f2349;
+  --text: #1c1c1c;
+  --muted: #6b6b6b;
+  --border: #e2e2e0;
+  --accent: #1c1c1c;
+  --accent-hover: #3a3a3a;
   --on-accent: #ffffff;
   --danger: #b3261e;
-  --aviso-bg: #fdf0f4;
+  --aviso-bg: #f0f0ee;
   --radius: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1719;
-    --surface: #262022;
-    --text: #f1eaec;
-    --muted: #a99da2;
-    --border: #3b3236;
-    --accent: #e0709a;
-    --accent-hover: #ec8bb0;
-    --on-accent: #1b1719;
+    --bg: #141414;
+    --surface: #1e1e1e;
+    --text: #f2f2f2;
+    --muted: #a0a0a0;
+    --border: #333333;
+    --accent: #f2f2f2;
+    --accent-hover: #ffffff;
+    --on-accent: #141414;
     --danger: #f0786f;
-    --aviso-bg: #33242b;
+    --aviso-bg: #262626;
   }
+  /* el logo es negro: en modo oscuro se invierte para que se vea */
+  
 }
+
+.marca img, .login-cabecera img { filter: invert(1); }
+.marca { display: flex; align-items: center; }
+.marca img { height: 38px; width: auto; display: block; }
+
+main.completa { max-width: none; padding: 0; }
+main.completa .aviso { margin: 1rem; }
+
+
+.hero {
+  height: 11rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius);
+  background-color: #1c1c1c;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- Inicio ---------- */
+.sub { margin: -.5rem 0 1rem; color: var(--muted); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+}
+.stat-num { font-size: 1.8rem; font-weight: 700; color: var(--text); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform .12s, border-color .12s;
+}
+.tarjeta:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--text); }
+.tarjeta .icono { font-size: 1.6rem; }
+.tarjeta small { color: var(--muted); }
+.tarjeta.destacada { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tarjeta.destacada small { color: inherit; opacity: .85; }
+.tarjeta.destacada:hover { background: var(--accent-hover); color: var(--on-accent); }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
@@ -172,4 +226,96 @@ td button, td .btn { padding: .25rem .6rem; font-size: .85rem; }
 @media (max-width: 600px) {
   h2 { font-size: 1.35rem; }
   .usuario { width: 100%; justify-content: space-between; }
+}
+
+/* ---------- Login: foto de fondo + tarjeta blanca ---------- */
+.login-fondo {
+  position: fixed;
+  inset: 0;                          /* top, right, bottom y left en 0: toda la ventana */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: #2a2a2a;
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;                  /* si la tarjeta no entra (celular horizontal), se puede scrollear */
+}
+
+.login-card {
+  width: 100%;
+  max-width: 24rem;
+  background: #ffffff;
+  color: #1c1c1c;
+  border-radius: 14px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 20px 50px rgb(0 0 0 / .35);
+
+  /* La tarjeta siempre es clara, aunque el sistema esté en modo oscuro */
+  --surface: #ffffff;
+  --text: #1c1c1c;
+  --muted: #6b6b6b;
+  --border: #e2e2e0;
+  --bg: #f4f4f3;
+  --accent: #1c1c1c;
+  --accent-hover: #3a3a3a;
+  --on-accent: #ffffff;
+}
+
+.login-cabecera { text-align: center; margin-bottom: 1.5rem; }
+.login-cabecera img { width: min(16rem, 100%); height: auto; }
+.login-card .login-cabecera img { filter: none; }   /* anula la inversión del modo oscuro */
+.login-cabecera p { margin: .5rem 0 0; color: var(--muted); }
+
+/* El formulario ya no necesita su propia caja: la tarjeta cumple ese rol */
+.login-card form.formulario {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.login-card button { width: 100%; padding: .6rem; }
+
+/* Los avisos (contraseña incorrecta) flotan arriba, sin empujar la tarjeta */
+main.completa .aviso {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(90%, 24rem);
+  margin: 0;
+  background: #ffffff;
+  color: #1c1c1c;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+}
+
+
+/* ---------- Árbol de subtipos ---------- */
+.arbol { list-style: none; margin: 0; padding: 0; }
+
+.arbol li {
+  margin-left: calc(var(--n, 0) * 1.1rem);   /* sangría según el nivel */
+  padding: .1rem 0 .1rem .65rem;
+  border-left: 2px solid var(--border);       /* línea guía en lugar de flechas */
+  line-height: 1.6;
+}
+
+.arbol a { color: var(--text); text-decoration: none; }
+.arbol a:hover { text-decoration: underline; }
+
+.arbol .raiz a { font-weight: 600; }
+.arbol .hijo a { font-weight: 400; color: var(--muted); }
+.arbol .hijo a:hover { color: var(--text); }
+
+.arbol .vacio { border-left: 0; padding-left: 0; margin-left: 0; color: var(--muted); font-style: italic; }
+
+.etiqueta {
+  font-size: .72rem;
+  padding: .05rem .45rem;
+  margin-left: .35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
 }

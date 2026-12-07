@@ -1,12 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Ingresar{% endblock %}
+{% block main_class %}completa{% endblock %}
 {% block content %}
-<div class="login">
-  <h2>Ingresar</h2>
-  <form method="post" class="formulario">
-    <label>Usuario <input name="username" required autofocus></label>
-    <label>Contraseña <input type="password" name="password" required></label>
-    <button>Ingresar</button>
-  </form>
+<div class="login-fondo"
+     style="background-image: url('{{ url_for('static', filename='img/login.jpeg') }}')">
+  <div class="login-card">
+    <div class="login-cabecera">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ config.NOMBRE_NEGOCIO }}">
+      <p>Ingresá para administrar tus ventas</p>
+    </div>
+    <form method="post" class="formulario">
+      <label>Usuario
+        <input name="username" required autofocus autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button>Ingresar</button>
+    </form>
+  </div>
 </div>
 {% endblock %}
