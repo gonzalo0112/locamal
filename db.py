@@ -16,9 +16,14 @@ def close_db(e=None):
 
 def init_db():
     db = get_db()
+    existe = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ventas'"
+    ).fetchone()
+    if existe:
+        raise click.ClickException("La base ya existe. No se reinicia para no perder datos.")
     with current_app.open_resource("schema.sql") as f:
         db.executescript(f.read().decode("utf8"))
-
+        
 @click.command("init-db")
 def init_db_command():
     init_db()

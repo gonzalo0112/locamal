@@ -26,18 +26,26 @@
 <table>
   <tr><th>Nombre</th><th>Subniveles</th><th></th></tr>
   {% for s in subtipos %}
-      <td>
-      <ul class="arbol">
-        {% for s in subtipos_por_tipo.get(t.id, []) %}
-        <li class="{{ 'raiz' if s.nivel == 0 else 'hijo' }}" style="--n: {{ s.nivel }}">
-          <a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=t.id, padre=s.id) }}">{{ s.nombre }}</a>
-          {% if not s.activo %}<span class="etiqueta">inactivo</span>{% endif %}
-        </li>
-        {% else %}
-        <li class="vacio">Sin subtipos</li>
-        {% endfor %}
-      </ul>
+  <tr>
+    <td>{{ s.nombre }}{% if not s.activo %} <span class="etiqueta">inactivo</span>{% endif %}</td>
+    <td><a href="{{ url_for('subtipos_prenda.listar', tipoprenda_id=tipo.id, padre=s.id) }}">
+      Ver hijos ({{ s.n_hijos }})</a></td>
+    <td>
+      <a class="btn secondary" href="{{ url_for('subtipos_prenda.editar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}">Editar</a>
+      {% if s.activo %}
+      <form method="post"
+            action="{{ url_for('subtipos_prenda.desactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}"
+            onsubmit="return confirm('¿Desactivar este subtipo?')">
+        <button class="danger">Desactivar</button>
+      </form>
+      {% else %}
+      <form method="post"
+            action="{{ url_for('subtipos_prenda.reactivar', tipoprenda_id=tipo.id, subtipo_id=s.id) }}">
+        <button class="secondary">Reactivar</button>
+      </form>
+      {% endif %}
     </td>
+  </tr>
   {% else %}
   <tr><td colspan="3">No hay subtipos en este nivel.</td></tr>
   {% endfor %}
